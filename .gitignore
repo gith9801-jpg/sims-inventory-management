@@ -1,0 +1,13 @@
+node_modules/
+dist/
+build/
+.env
+.env.local
+*.log
+.DS_Store
+coverage/
+.nyc_output/
+frontend-project/node_modules/
+backend-project/node_modules/
+frontend-project/dist/
+backend-project/dist/

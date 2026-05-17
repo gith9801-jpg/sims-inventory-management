@@ -1,0 +1,385 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base styles - Light mode */
+@layer base {
+  body {
+    background-color: #f5f5f5;
+    color: #1a1a1a;
+  }
+}
+
+/* Dark mode styles */
+.dark body {
+  background-color: #0a0a0a !important;
+  color: #e5e5e5 !important;
+}
+
+/* Card styles - Light mode */
+.card, .bg-white {
+  background-color: #ffffff;
+  border: 1px solid #e5e5e5;
+}
+
+/* Card styles - Dark mode */
+.dark .card, .dark .bg-white {
+  background-color: #1a1a1a !important;
+  border-color: #333333 !important;
+}
+
+/* Primary colors - Dark Green */
+.bg-green-500, .btn-primary {
+  background-color: #1a5c3e !important;
+}
+
+.bg-green-600, .btn-primary:hover {
+  background-color: #0f452d !important;
+}
+
+.text-green-500, .text-green-600 {
+  color: #1a5c3e !important;
+}
+
+.hover\:bg-green-600:hover {
+  background-color: #0f452d !important;
+}
+
+/* Secondary color - Yellow */
+.bg-yellow-500, .btn-secondary {
+  background-color: #eab308 !important;
+}
+
+.bg-yellow-600, .btn-secondary:hover {
+  background-color: #ca8a04 !important;
+}
+
+.text-yellow-500, .text-yellow-600 {
+  color: #eab308 !important;
+}
+
+/* Black elements */
+.bg-black {
+  background-color: #000000 !important;
+}
+
+.text-black {
+  color: #000000 !important;
+}
+
+.border-black {
+  border-color: #000000 !important;
+}
+
+/* Sidebar - Black */
+.bg-black, .dark .bg-black {
+  background-color: #000000 !important;
+}
+
+/* Dashboard Cards - Yellow border, Light background */
+.dashboard-card {
+  background-color: #ffffff;
+  border-left: 4px solid #eab308;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.dark .dashboard-card {
+  background-color: #1a1a1a;
+  border-left-color: #eab308;
+}
+
+/* Stat cards with different colors */
+.stat-card-green {
+  border-left-color: #1a5c3e !important;
+}
+
+.stat-card-yellow {
+  border-left-color: #eab308 !important;
+}
+
+.stat-card-black {
+  border-left-color: #000000 !important;
+}
+
+/* Background colors - Light mode */
+.bg-gray-50 {
+  background-color: #fafafa;
+}
+
+.bg-gray-100 {
+  background-color: #f5f5f5;
+}
+
+/* Background colors - Dark mode */
+.dark .bg-gray-50 {
+  background-color: #111111 !important;
+}
+
+.dark .bg-gray-100 {
+  background-color: #1a1a1a !important;
+}
+
+/* Text colors - Light mode */
+.text-gray-800 {
+  color: #1a1a1a;
+}
+
+.text-gray-700 {
+  color: #2d2d2d;
+}
+
+.text-gray-600 {
+  color: #4a4a4a;
+}
+
+.text-gray-500 {
+  color: #666666;
+}
+
+/* Text colors - Dark mode */
+.dark .text-gray-800 {
+  color: #e5e5e5 !important;
+}
+
+.dark .text-gray-700 {
+  color: #cccccc !important;
+}
+
+.dark .text-gray-600 {
+  color: #999999 !important;
+}
+
+.dark .text-gray-500 {
+  color: #888888 !important;
+}
+
+/* Border colors - Light mode */
+.border-gray-200 {
+  border-color: #e5e5e5;
+}
+
+.border-gray-300 {
+  border-color: #d4d4d4;
+}
+
+/* Border colors - Dark mode */
+.dark .border-gray-200 {
+  border-color: #333333 !important;
+}
+
+.dark .border-gray-300 {
+  border-color: #444444 !important;
+}
+
+/* Table styles */
+table thead {
+  background-color: #fafafa;
+}
+
+table tbody tr {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+table tbody tr:hover {
+  background-color: #fafafa;
+}
+
+.dark table thead {
+  background-color: #111111 !important;
+}
+
+.dark table tbody tr {
+  border-color: #333333 !important;
+}
+
+.dark table tbody tr:hover {
+  background-color: #1a1a1a !important;
+}
+
+/* Input styles - Light mode */
+input, select, textarea {
+  background-color: #ffffff;
+  border: 1px solid #d4d4d4;
+  color: #1a1a1a;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  ring: 2px solid #eab308;
+  border-color: #eab308;
+}
+
+/* Input styles - Dark mode */
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: #2a2a2a !important;
+  border-color: #444444 !important;
+  color: #e5e5e5 !important;
+}
+
+/* Button styles */
+.btn-primary {
+  background-color: #1a5c3e;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #0f452d;
+}
+
+.btn-secondary {
+  background-color: #eab308;
+  color: #1a1a1a;
+}
+
+.btn-secondary:hover {
+  background-color: #ca8a04;
+}
+
+.btn-danger {
+  background-color: #dc2626;
+  color: white;
+}
+
+.btn-danger:hover {
+  background-color: #b91c1c;
+}
+
+/* Dark mode button overrides */
+.dark .btn-primary {
+  background-color: #1a5c3e !important;
+}
+
+.dark .btn-secondary {
+  background-color: #eab308 !important;
+  color: #1a1a1a !important;
+}
+
+/* Shadow styles */
+.shadow-md {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.dark .shadow-md {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3) !important;
+}
+
+.dark .shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #1a1a1a !important;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #444444 !important;
+}
+
+/* Smooth transitions */
+* {
+  transition-property: background-color, border-color, color;
+  transition-duration: 200ms;
+  transition-timing-function: ease;
+}
+
+/* Remove gradients */
+.bg-gradient-to-r,
+.from-green-500,
+.to-green-600,
+.from-green-600,
+.to-yellow-600,
+.from-yellow-500,
+.to-yellow-600 {
+  background-image: none !important;
+}
+
+[class*="bg-gradient-to-r"] {
+  background-image: none !important;
+}
+
+/* Responsive table fixes */
+@media (max-width: 640px) {
+  table, thead, tbody, th, td, tr {
+    display: block;
+  }
+  
+  thead tr {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+  }
+  
+  tr {
+    border: 1px solid #e5e5e5;
+    margin-bottom: 1rem;
+  }
+  
+  .dark tr {
+    border-color: #333333 !important;
+  }
+  
+  td {
+    border: none;
+    position: relative;
+    padding-left: 50%;
+    text-align: right;
+  }
+  
+  td:before {
+    position: absolute;
+    left: 6px;
+    width: 45%;
+    padding-right: 10px;
+    white-space: nowrap;
+    text-align: left;
+    font-weight: bold;
+    content: attr(data-label);
+  }
+}
+
+/* Loading animation */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
