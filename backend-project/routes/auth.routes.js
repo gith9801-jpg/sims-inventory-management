@@ -5,6 +5,8 @@ const { authMiddleware } = require('../middleware/authMiddleware');
 
 // Public routes
 router.post('/login', authController.login);
+router.post('/register', authController.register);
+router.post('/google', authController.googleAuth);
 router.post('/create-admin', authController.createAdminUser);
 
 // Protected routes (require authentication)

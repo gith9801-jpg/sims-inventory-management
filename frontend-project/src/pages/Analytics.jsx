@@ -72,26 +72,26 @@ export default function Analytics() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-gray-800">Analytics Dashboard</h1>
-          <p className="text-sm text-gray-600 mt-1">Real-time insights and statistics</p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-gray-800 dark:text-white">Analytics Dashboard</h1>
+          <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">Real-time insights and statistics</p>
         </div>
         <div className="flex gap-2 flex-wrap">
-          <div className="flex bg-gray-100 rounded-lg p-1">
+          <div className="flex bg-gray-100 dark:bg-gray-700 rounded-lg p-1">
             <button
               onClick={() => setPeriod('week')}
-              className={`px-3 py-1 rounded-md text-sm transition-colors ${period === 'week' ? 'bg-green-500 text-white' : 'text-gray-600 hover:bg-gray-200'}`}
+              className={`px-3 py-1 rounded-md text-sm transition-colors ${period === 'week' ? 'bg-green-500 text-white' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'}`}
             >
               Week
             </button>
             <button
               onClick={() => setPeriod('month')}
-              className={`px-3 py-1 rounded-md text-sm transition-colors ${period === 'month' ? 'bg-green-500 text-white' : 'text-gray-600 hover:bg-gray-200'}`}
+              className={`px-3 py-1 rounded-md text-sm transition-colors ${period === 'month' ? 'bg-green-500 text-white' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'}`}
             >
               Month
             </button>
             <button
               onClick={() => setPeriod('year')}
-              className={`px-3 py-1 rounded-md text-sm transition-colors ${period === 'year' ? 'bg-green-500 text-white' : 'text-gray-600 hover:bg-gray-200'}`}
+              className={`px-3 py-1 rounded-md text-sm transition-colors ${period === 'year' ? 'bg-green-500 text-white' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'}`}
             >
               Year
             </button>
@@ -116,41 +116,41 @@ export default function Analytics() {
       {analytics && (
         <>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-white rounded-lg shadow-md p-6 border-l-4 border-green-500">
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 border-l-4 border-green-500">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-gray-500">Total Products</p>
-                  <p className="text-2xl font-bold text-gray-800">{analytics.summary.totalProducts}</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">Total Products</p>
+                  <p className="text-2xl font-bold text-gray-800 dark:text-white">{analytics.summary.totalProducts}</p>
                 </div>
                 <Package className="w-8 h-8 text-green-500" />
               </div>
             </div>
             
-            <div className="bg-white rounded-lg shadow-md p-6 border-l-4 border-blue-500">
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 border-l-4 border-blue-500">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-gray-500">Inventory Value</p>
-                  <p className="text-2xl font-bold text-gray-800">{formatRWF(analytics.summary.totalStockValue)}</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">Inventory Value</p>
+                  <p className="text-2xl font-bold text-gray-800 dark:text-white">{formatRWF(analytics.summary.totalStockValue)}</p>
                 </div>
                 <DollarSign className="w-8 h-8 text-blue-500" />
               </div>
             </div>
             
-            <div className="bg-white rounded-lg shadow-md p-6 border-l-4 border-yellow-500">
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 border-l-4 border-yellow-500">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-gray-500">Total Sales</p>
-                  <p className="text-2xl font-bold text-gray-800">{formatRWF(analytics.summary.totalSales)}</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">Total Sales</p>
+                  <p className="text-2xl font-bold text-gray-800 dark:text-white">{formatRWF(analytics.summary.totalSales)}</p>
                 </div>
                 <ShoppingCart className="w-8 h-8 text-yellow-500" />
               </div>
             </div>
             
-            <div className="bg-white rounded-lg shadow-md p-6 border-l-4 border-purple-500">
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 border-l-4 border-purple-500">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-gray-500">Total Profit</p>
-                  <p className="text-2xl font-bold text-gray-800">{formatRWF(analytics.summary.totalProfit)}</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">Total Profit</p>
+                  <p className="text-2xl font-bold text-gray-800 dark:text-white">{formatRWF(analytics.summary.totalProfit)}</p>
                 </div>
                 <TrendingUp className="w-8 h-8 text-purple-500" />
               </div>
@@ -158,25 +158,25 @@ export default function Analytics() {
           </div>
 
           {/* Sales Trend Chart */}
-          <div className="bg-white rounded-lg shadow-md p-6">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
             <div className="flex justify-between items-center mb-4">
-              <h3 className="text-lg font-semibold text-gray-800">Sales Trend</h3>
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white">Sales Trend</h3>
               <div className="flex gap-2">
                 <button
                   onClick={() => setChartType('line')}
-                  className={`p-1 rounded ${chartType === 'line' ? 'bg-green-500 text-white' : 'bg-gray-200'}`}
+                  className={`p-1 rounded ${chartType === 'line' ? 'bg-green-500 text-white' : 'bg-gray-200 dark:bg-gray-600 dark:text-gray-300'}`}
                 >
                   <LineChartIcon className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => setChartType('bar')}
-                  className={`p-1 rounded ${chartType === 'bar' ? 'bg-green-500 text-white' : 'bg-gray-200'}`}
+                  className={`p-1 rounded ${chartType === 'bar' ? 'bg-green-500 text-white' : 'bg-gray-200 dark:bg-gray-600 dark:text-gray-300'}`}
                 >
                   <BarChart3 className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => setChartType('area')}
-                  className={`p-1 rounded ${chartType === 'area' ? 'bg-green-500 text-white' : 'bg-gray-200'}`}
+                  className={`p-1 rounded ${chartType === 'area' ? 'bg-green-500 text-white' : 'bg-gray-200 dark:bg-gray-600 dark:text-gray-300'}`}
                 >
                   <PieChartIcon className="w-4 h-4" />
                 </button>
@@ -217,8 +217,8 @@ export default function Analytics() {
           {/* Two Column Charts */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Top Products Pie Chart */}
-            <div className="bg-white rounded-lg shadow-md p-6">
-              <h3 className="text-lg font-semibold text-gray-800 mb-4">Top Selling Products</h3>
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">Top Selling Products</h3>
               <ResponsiveContainer width="100%" height={300}>
                 <PieChart>
                   <Pie
@@ -242,8 +242,8 @@ export default function Analytics() {
             </div>
 
             {/* Stock by Category Bar Chart */}
-            <div className="bg-white rounded-lg shadow-md p-6">
-              <h3 className="text-lg font-semibold text-gray-800 mb-4">Stock by Category</h3>
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">Stock by Category</h3>
               <ResponsiveContainer width="100%" height={300}>
                 <BarChart data={analytics.charts.categoryStock} layout="vertical">
                   <CartesianGrid strokeDasharray="3 3" />
@@ -259,44 +259,44 @@ export default function Analytics() {
 
           {/* Quick Stats Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-gradient-to-r from-green-50 to-green-100 rounded-lg p-4">
-              <p className="text-sm text-gray-600">Low Stock Items</p>
+            <div className="bg-gradient-to-r from-green-50 to-green-100 dark:from-green-900/30 dark:to-green-800/30 rounded-lg p-4">
+              <p className="text-sm text-gray-600 dark:text-gray-400">Low Stock Items</p>
               <p className={`text-2xl font-bold ${analytics.summary.lowStockItems > 0 ? 'text-red-600' : 'text-green-600'}`}>
                 {analytics.summary.lowStockItems}
               </p>
             </div>
-            <div className="bg-gradient-to-r from-blue-50 to-blue-100 rounded-lg p-4">
-              <p className="text-sm text-gray-600">Total Units in Stock</p>
+            <div className="bg-gradient-to-r from-blue-50 to-blue-100 dark:from-blue-900/30 dark:to-blue-800/30 rounded-lg p-4">
+              <p className="text-sm text-gray-600 dark:text-gray-400">Total Units in Stock</p>
               <p className="text-2xl font-bold text-blue-600">{analytics.summary.totalUnits}</p>
             </div>
-            <div className="bg-gradient-to-r from-green-50 to-green-100 rounded-lg p-4">
-              <p className="text-sm text-gray-600">Stock In (Period)</p>
+            <div className="bg-gradient-to-r from-green-50 to-green-100 dark:from-green-900/30 dark:to-green-800/30 rounded-lg p-4">
+              <p className="text-sm text-gray-600 dark:text-gray-400">Stock In (Period)</p>
               <p className="text-2xl font-bold text-green-600">+{analytics.summary.totalStockIn}</p>
             </div>
-            <div className="bg-gradient-to-r from-red-50 to-red-100 rounded-lg p-4">
-              <p className="text-sm text-gray-600">Stock Out (Period)</p>
+            <div className="bg-gradient-to-r from-red-50 to-red-100 dark:from-red-900/30 dark:to-red-800/30 rounded-lg p-4">
+              <p className="text-sm text-gray-600 dark:text-gray-400">Stock Out (Period)</p>
               <p className="text-2xl font-bold text-red-600">-{analytics.summary.totalStockOut}</p>
             </div>
           </div>
 
           {/* Recent Activity */}
-          <div className="bg-white rounded-lg shadow-md p-6">
-            <h3 className="text-lg font-semibold text-gray-800 mb-4">Recent Activity</h3>
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">Recent Activity</h3>
             <div className="space-y-3 max-h-96 overflow-y-auto">
               {analytics.recentActivity.stockOut.slice(0, 10).map((activity, index) => (
-                <div key={index} className="flex justify-between items-center py-2 border-b hover:bg-gray-50 px-2 rounded">
+                <div key={index} className="flex justify-between items-center py-2 border-b dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/50 px-2 rounded">
                   <div>
-                    <p className="font-medium text-gray-800">{activity.sparePartId?.name || 'Unknown'}</p>
-                    <p className="text-xs text-gray-500">{new Date(activity.stockOutDate).toLocaleDateString()}</p>
+                    <p className="font-medium text-gray-800 dark:text-white">{activity.sparePartId?.name || 'Unknown'}</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">{new Date(activity.stockOutDate).toLocaleDateString()}</p>
                   </div>
                   <div className="text-right">
                     <p className="text-red-600 font-semibold">-{activity.stockOutQuantity} units</p>
-                    <p className="text-sm text-gray-600">{formatRWF(activity.stockOutTotalPrice)}</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">{formatRWF(activity.stockOutTotalPrice)}</p>
                   </div>
                 </div>
               ))}
               {analytics.recentActivity.stockOut.length === 0 && (
-                <p className="text-gray-500 text-center py-4">No recent activity</p>
+                <p className="text-gray-500 dark:text-gray-400 text-center py-4">No recent activity</p>
               )}
             </div>
           </div>

@@ -61,8 +61,8 @@ export default function StockOut() {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold text-gray-800">Stock Out</h1>
-          <p className="text-gray-600 mt-1">Record outgoing stock / sales</p>
+          <h1 className="text-3xl font-bold text-gray-800 dark:text-white">Stock Out</h1>
+          <p className="text-gray-600 dark:text-gray-400 mt-1">Record outgoing stock / sales</p>
         </div>
         <button
           onClick={() => setShowForm(true)}
@@ -73,7 +73,7 @@ export default function StockOut() {
         </button>
       </div>
       
-      <div className="bg-white rounded-xl shadow-lg overflow-hidden">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
         {stockOutRecords.length === 0 ? (
           <EmptyState message="No stock out records found" />
         ) : (

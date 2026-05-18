@@ -117,8 +117,8 @@ export default function Reports() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-gray-800">Reports & Analytics</h1>
-          <p className="text-sm sm:text-base text-gray-600 mt-1">View sales reports, stock movement, and profitability</p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-gray-800 dark:text-white">Reports & Analytics</h1>
+          <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 mt-1">View sales reports, stock movement, and profitability</p>
         </div>
         <div className="flex gap-2">
           <button
@@ -139,29 +139,29 @@ export default function Reports() {
       </div>
 
       {/* Period Selector */}
-      <div className="bg-white rounded-lg shadow-md p-4">
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4">
         <div className="flex flex-wrap gap-2">
           <button
             onClick={() => handlePeriodChange('daily')}
-            className={`px-4 py-2 rounded-lg transition-colors ${period === 'daily' ? 'bg-green-500 text-white' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'}`}
+            className={`px-4 py-2 rounded-lg transition-colors ${period === 'daily' ? 'bg-green-500 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600'}`}
           >
             Daily
           </button>
           <button
             onClick={() => handlePeriodChange('weekly')}
-            className={`px-4 py-2 rounded-lg transition-colors ${period === 'weekly' ? 'bg-green-500 text-white' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'}`}
+            className={`px-4 py-2 rounded-lg transition-colors ${period === 'weekly' ? 'bg-green-500 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600'}`}
           >
             Weekly
           </button>
           <button
             onClick={() => handlePeriodChange('monthly')}
-            className={`px-4 py-2 rounded-lg transition-colors ${period === 'monthly' ? 'bg-green-500 text-white' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'}`}
+            className={`px-4 py-2 rounded-lg transition-colors ${period === 'monthly' ? 'bg-green-500 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600'}`}
           >
             Monthly
           </button>
           <button
             onClick={() => handlePeriodChange('custom')}
-            className={`px-4 py-2 rounded-lg transition-colors ${period === 'custom' ? 'bg-green-500 text-white' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'}`}
+            className={`px-4 py-2 rounded-lg transition-colors ${period === 'custom' ? 'bg-green-500 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600'}`}
           >
             Custom Range
           </button>
@@ -170,21 +170,21 @@ export default function Reports() {
         {showCustomDate && (
           <div className="mt-4 flex flex-wrap gap-4 items-end">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Start Date</label>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Start Date</label>
               <input
                 type="date"
                 value={customStartDate}
                 onChange={(e) => setCustomStartDate(e.target.value)}
-                className="px-3 py-2 border border-gray-300 rounded-lg"
+                className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">End Date</label>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">End Date</label>
               <input
                 type="date"
                 value={customEndDate}
                 onChange={(e) => setCustomEndDate(e.target.value)}
-                className="px-3 py-2 border border-gray-300 rounded-lg"
+                className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white"
               />
             </div>
             <button
@@ -244,27 +244,27 @@ export default function Reports() {
 
       {/* Top Selling Products */}
       {reportData && reportData.topProducts && reportData.topProducts.length > 0 && (
-        <div className="bg-white rounded-lg shadow-md overflow-hidden">
-          <div className="p-6 border-b">
-            <h2 className="text-xl font-bold text-gray-800">Top Selling Products</h2>
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden">
+          <div className="p-6 border-b dark:border-gray-700">
+            <h2 className="text-xl font-bold text-gray-800 dark:text-white">Top Selling Products</h2>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead className="bg-gray-50">
+              <thead className="bg-gray-50 dark:bg-gray-900">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Product</th>
-                  <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">Units Sold</th>
-                  <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">Revenue</th>
-                  <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">Profit</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Product</th>
+                  <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Units Sold</th>
+                  <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Revenue</th>
+                  <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Profit</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-200">
+              <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
                 {reportData.topProducts.map((product, index) => (
-                  <tr key={index} className="hover:bg-gray-50">
-                    <td className="px-6 py-4 text-sm font-medium text-gray-900">
+                  <tr key={index} className="hover:bg-gray-50 dark:hover:bg-gray-700/50">
+                    <td className="px-6 py-4 text-sm font-medium text-gray-900 dark:text-white">
                       {product.product[0]?.name || 'Unknown Product'}
                     </td>
-                    <td className="px-6 py-4 text-sm text-right">{product.totalQuantity}</td>
+                    <td className="px-6 py-4 text-sm text-right text-gray-800 dark:text-gray-200">{product.totalQuantity}</td>
                     <td className="px-6 py-4 text-sm text-right text-green-600 font-semibold">
                       {formatRWF(product.totalRevenue)}
                     </td>
@@ -280,17 +280,17 @@ export default function Reports() {
       )}
 
       {/* Stock Movement History */}
-      <div className="bg-white rounded-lg shadow-md overflow-hidden">
-        <div className="p-6 border-b">
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden">
+        <div className="p-6 border-b dark:border-gray-700">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-            <h2 className="text-xl font-bold text-gray-800">Stock Movement History</h2>
+            <h2 className="text-xl font-bold text-gray-800 dark:text-white">Stock Movement History</h2>
             <select
               value={selectedProduct}
               onChange={(e) => {
                 setSelectedProduct(e.target.value);
                 setTimeout(() => handleProductFilter(), 100);
               }}
-              className="px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+              className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:text-white"
             >
               <option value="">All Products</option>
               {spareParts.map(part => (
@@ -301,29 +301,29 @@ export default function Reports() {
         </div>
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-gray-50">
+            <thead className="bg-gray-50 dark:bg-gray-900">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Product</th>
-                <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase">Type</th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">Quantity</th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">Total Value</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Date</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Product</th>
+                <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Type</th>
+                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Quantity</th>
+                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Total Value</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-200">
+            <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
               {movements.slice(0, 20).map((movement, index) => (
-                <tr key={index} className="hover:bg-gray-50">
-                  <td className="px-6 py-4 text-sm text-gray-600">
+                <tr key={index} className="hover:bg-gray-50 dark:hover:bg-gray-700/50">
+                  <td className="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">
                     {new Date(movement.date).toLocaleDateString()}
                   </td>
-                  <td className="px-6 py-4 text-sm font-medium text-gray-900">
+                  <td className="px-6 py-4 text-sm font-medium text-gray-900 dark:text-white">
                     {movement.sparePartId?.name || 'N/A'}
                   </td>
                   <td className="px-6 py-4 text-center">
                     <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${
                       movement.movementType === 'IN' 
-                        ? 'bg-green-100 text-green-800' 
-                        : 'bg-red-100 text-red-800'
+                        ? 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-400' 
+                        : 'bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-400'
                     }`}>
                       {movement.movementType === 'IN' ? 'Stock In' : 'Stock Out'}
                     </span>
@@ -333,14 +333,14 @@ export default function Reports() {
                   }`}>
                     {movement.movementType === 'IN' ? '+' : ''}{movement.quantity}
                   </td>
-                  <td className="px-6 py-4 text-sm text-right text-gray-600">
+                  <td className="px-6 py-4 text-sm text-right text-gray-600 dark:text-gray-400">
                     {formatRWF(Math.abs(movement.totalValue))}
                   </td>
                 </tr>
               ))}
               {movements.length === 0 && (
                 <tr>
-                  <td colSpan="5" className="text-center py-8 text-gray-500">
+                  <td colSpan="5" className="text-center py-8 text-gray-500 dark:text-gray-400">
                     No stock movements found
                   </td>
                 </tr>

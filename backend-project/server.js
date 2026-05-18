@@ -18,6 +18,7 @@ const stockInRoutes = require('./routes/stockIn.routes');
 const stockOutRoutes = require('./routes/stockOut.routes');
 const authRoutes = require('./routes/auth.routes');
 const analyticsRoutes = require('./routes/analytics.routes');
+const productSearchRoutes = require('./routes/productSearch.routes');
 
 // Use routes
 app.use('/api/spareparts', sparePartRoutes);
@@ -25,6 +26,7 @@ app.use('/api/stockin', stockInRoutes);
 app.use('/api/stockout', stockOutRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/analytics', analyticsRoutes);
+app.use('/api/products/search', productSearchRoutes);
 
 // MongoDB connection
 const connectDB = async () => {

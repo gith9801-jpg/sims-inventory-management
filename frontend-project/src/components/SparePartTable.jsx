@@ -59,19 +59,19 @@ export default function SparePartTable({ spareParts, onEdit, onDelete, onView })
       <div className="overflow-x-auto -mx-4 sm:mx-0">
         <div className="inline-block min-w-full align-middle">
           <div className="overflow-hidden shadow sm:rounded-lg">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50">
+            <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+              <thead className="bg-gray-50 dark:bg-gray-900">
                 <tr>
-                  <th scope="col" className="px-3 sm:px-6 py-2 sm:py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Image</th>
-                  <th scope="col" className="px-3 sm:px-6 py-2 sm:py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
-                  <th scope="col" className="px-3 sm:px-6 py-2 sm:py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Category</th>
-                  <th scope="col" className="px-3 sm:px-6 py-2 sm:py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Quantity</th>
-                  <th scope="col" className="hidden sm:table-cell px-3 sm:px-6 py-2 sm:py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Unit Price (RWF)</th>
-                  <th scope="col" className="hidden md:table-cell px-3 sm:px-6 py-2 sm:py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Total (RWF)</th>
-                  <th scope="col" className="px-3 sm:px-6 py-2 sm:py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                  <th scope="col" className="px-3 sm:px-6 py-2 sm:py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Image</th>
+                  <th scope="col" className="px-3 sm:px-6 py-2 sm:py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Name</th>
+                  <th scope="col" className="px-3 sm:px-6 py-2 sm:py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Category</th>
+                  <th scope="col" className="px-3 sm:px-6 py-2 sm:py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Quantity</th>
+                  <th scope="col" className="hidden sm:table-cell px-3 sm:px-6 py-2 sm:py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Unit Price (RWF)</th>
+                  <th scope="col" className="hidden md:table-cell px-3 sm:px-6 py-2 sm:py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Total (RWF)</th>
+                  <th scope="col" className="px-3 sm:px-6 py-2 sm:py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Actions</th>
                 </tr>
               </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
+              <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
                 {spareParts && spareParts.length > 0 ? (
                   spareParts.map((part) => {
                     const images = part.images && Array.isArray(part.images) ? part.images.filter(img => img && img.trim() !== '') : [];
@@ -80,7 +80,7 @@ export default function SparePartTable({ spareParts, onEdit, onDelete, onView })
                     
                     return (
                       <>
-                        <tr key={part._id} className="hover:bg-gray-50">
+                        <tr key={part._id} className="hover:bg-gray-50 dark:hover:bg-gray-700/50">
                           <td className="px-3 sm:px-6 py-2 sm:py-4 whitespace-nowrap">
                             <button
                               onClick={() => hasImages && openLightbox(images, 0)}
@@ -90,7 +90,7 @@ export default function SparePartTable({ spareParts, onEdit, onDelete, onView })
                               <img
                                 src={mainImage}
                                 alt={part.name}
-                                className="w-10 h-10 object-cover rounded-lg border hover:border-green-500 transition-all"
+                                className="w-10 h-10 object-cover rounded-lg border border-gray-200 dark:border-gray-600 hover:border-green-500 transition-all"
                                 onError={() => handleImageError(part._id, 0)}
                               />
                               {hasImages && images.length > 1 && (
@@ -102,19 +102,19 @@ export default function SparePartTable({ spareParts, onEdit, onDelete, onView })
                           </td>
                           <td className="px-3 sm:px-6 py-2 sm:py-4">
                             <div>
-                              <p className="text-sm font-medium text-gray-900">{part.name}</p>
+                              <p className="text-sm font-medium text-gray-900 dark:text-white">{part.name}</p>
                               {part.description && part.description !== 'No description provided' && (
-                                <p className="text-xs text-gray-500 truncate max-w-xs">{part.description.substring(0, 50)}...</p>
+                                <p className="text-xs text-gray-500 dark:text-gray-400 truncate max-w-xs">{part.description.substring(0, 50)}...</p>
                               )}
                             </div>
                            </td>
                           <td className="px-3 sm:px-6 py-2 sm:py-4 whitespace-nowrap">
-                            <span className="px-2 py-1 bg-yellow-100 text-yellow-800 rounded-full text-xs">
+                            <span className="px-2 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-400 rounded-full text-xs">
                               {part.category}
                             </span>
                            </td>
-                          <td className="px-3 sm:px-6 py-2 sm:py-4 whitespace-nowrap text-sm text-right font-semibold">{part.quantity}</td>
-                          <td className="hidden sm:table-cell px-3 sm:px-6 py-2 sm:py-4 whitespace-nowrap text-sm text-right">{formatRWF(part.unitPrice)}</td>
+                          <td className="px-3 sm:px-6 py-2 sm:py-4 whitespace-nowrap text-sm text-right font-semibold text-gray-800 dark:text-gray-200">{part.quantity}</td>
+                          <td className="hidden sm:table-cell px-3 sm:px-6 py-2 sm:py-4 whitespace-nowrap text-sm text-right text-gray-800 dark:text-gray-200">{formatRWF(part.unitPrice)}</td>
                           <td className="hidden md:table-cell px-3 sm:px-6 py-2 sm:py-4 whitespace-nowrap text-sm text-right text-green-600 font-bold">
                             {formatRWF(part.totalPrice)}
                           </td>
@@ -154,8 +154,8 @@ export default function SparePartTable({ spareParts, onEdit, onDelete, onView })
                            </td>
                         </tr>
                         {expandedRow === part._id && (
-                          <tr className="bg-gray-50 sm:hidden">
-                            <td colSpan="7" className="px-4 py-3">
+                          <tr className="bg-gray-50 dark:bg-gray-700 sm:hidden">
+                            <td colSpan="7" className="px-4 py-3 dark:text-gray-200">
                               <div className="space-y-2">
                                 <p><strong>Unit Price:</strong> {formatRWF(part.unitPrice)}</p>
                                 <p><strong>Total Price:</strong> {formatRWF(part.totalPrice)}</p>
@@ -175,7 +175,7 @@ export default function SparePartTable({ spareParts, onEdit, onDelete, onView })
                                           <img 
                                             src={img} 
                                             alt={`${part.name} ${idx+1}`} 
-                                            className="w-16 h-16 object-cover rounded border hover:border-green-500 transition-all"
+                                            className="w-16 h-16 object-cover rounded border border-gray-200 dark:border-gray-600 hover:border-green-500 transition-all"
                                             onError={(e) => {
                                               e.target.src = 'https://via.placeholder.com/64?text=Error';
                                             }}
@@ -194,7 +194,7 @@ export default function SparePartTable({ spareParts, onEdit, onDelete, onView })
                   })
                 ) : (
                   <tr>
-                    <td colSpan="7" className="text-center py-8 text-gray-500">
+                    <td colSpan="7" className="text-center py-8 text-gray-500 dark:text-gray-400">
                       No spare parts found
                     </td>
                   </tr>

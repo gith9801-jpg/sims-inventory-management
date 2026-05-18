@@ -42,17 +42,17 @@ export default function StockInTable({ stockInRecords, onDelete, spareParts }) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full">
-        <thead className="bg-gray-50">
+        <thead className="bg-gray-50 dark:bg-gray-900">
           <tr>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Spare Part</th>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Category</th>
-            <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">Quantity In</th>
-            <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">Balance After</th>
-            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
-            <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase">Actions</th>
+            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Spare Part</th>
+            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Category</th>
+            <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Quantity In</th>
+            <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Balance After</th>
+            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Date</th>
+            <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Actions</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-gray-200">
+        <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
           {recordsWithRunningStock && recordsWithRunningStock.length > 0 ? (
             recordsWithRunningStock.map((record) => {
               const currentRealStock = getCurrentStock(record.sparePartId?._id);
@@ -60,17 +60,17 @@ export default function StockInTable({ stockInRecords, onDelete, spareParts }) {
               const isOutOfStock = currentRealStock === 0;
               
               return (
-                <tr key={record._id} className="hover:bg-gray-50">
+                <tr key={record._id} className="hover:bg-gray-50 dark:hover:bg-gray-700/50">
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-2">
                       <Package className="w-4 h-4 text-green-500" />
-                      <span className="text-sm font-medium text-gray-900">
+                      <span className="text-sm font-medium text-gray-900 dark:text-white">
                         {record.sparePartId?.name || 'N/A'}
                       </span>
                     </div>
                   </td>
-                  <td className="px-6 py-4 text-sm text-gray-600">
-                    <span className="px-2 py-1 bg-yellow-100 text-yellow-800 rounded-full text-xs">
+                  <td className="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">
+                    <span className="px-2 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-400 rounded-full text-xs">
                       {record.sparePartId?.category || 'N/A'}
                     </span>
                   </td>
@@ -90,12 +90,12 @@ export default function StockInTable({ stockInRecords, onDelete, spareParts }) {
                       <span className="ml-2 text-xs text-red-500">Out of stock!</span>
                     )}
                     {record.runningStock !== currentRealStock && (
-                      <div className="text-xs text-gray-400 mt-1">
+                      <div className="text-xs text-gray-400 dark:text-gray-500 mt-1">
                         Current: {currentRealStock} units
                       </div>
                     )}
                   </td>
-                  <td className="px-6 py-4 text-sm text-gray-600">{formatDate(record.stockInDate)}</td>
+                  <td className="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">{formatDate(record.stockInDate)}</td>
                   <td className="px-6 py-4 text-center">
                     <button
                       onClick={() => onDelete(record._id)}
@@ -110,7 +110,7 @@ export default function StockInTable({ stockInRecords, onDelete, spareParts }) {
             })
           ) : (
             <tr>
-              <td colSpan="6" className="text-center py-8 text-gray-500">
+              <td colSpan="6" className="text-center py-8 text-gray-500 dark:text-gray-400">
                 No stock in records found
               </td>
             </tr>

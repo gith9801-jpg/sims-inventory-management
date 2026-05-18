@@ -153,22 +153,22 @@ export default function AdminProfile() {
       {/* Back Button */}
       <button
         onClick={() => navigate('/')}
-        className="flex items-center gap-2 text-gray-600 hover:text-gray-800 mb-4"
+        className="flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white mb-4"
       >
         <ArrowLeft className="w-4 h-4" />
         Back to Dashboard
       </button>
 
       {/* Header */}
-      <div className="bg-white rounded-lg shadow-md p-6">
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div className="flex items-center gap-4">
             <div className="w-20 h-20 bg-gradient-to-r from-green-500 to-green-600 rounded-full flex items-center justify-center">
               <User className="w-10 h-10 text-white" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-gray-800">{user.name}</h1>
-              <p className="text-gray-500">@{user.username} • {user.role}</p>
+              <h1 className="text-2xl font-bold text-gray-800 dark:text-white">{user.name}</h1>
+              <p className="text-gray-500 dark:text-gray-400">@{user.username} • {user.role}</p>
             </div>
           </div>
           <button
@@ -186,7 +186,7 @@ export default function AdminProfile() {
 
       {/* Message Alert */}
       {message.text && (
-        <div className={`p-4 rounded-lg ${message.type === 'success' ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-red-50 text-red-700 border border-red-200'}`}>
+        <div className={`p-4 rounded-lg ${message.type === 'success' ? 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800' : 'bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-800'}`}>
           <div className="flex items-center gap-2">
             <AlertCircle className="w-5 h-5" />
             {message.text}
@@ -195,8 +195,8 @@ export default function AdminProfile() {
       )}
 
       {/* Profile Information */}
-      <div className="bg-white rounded-lg shadow-md p-6">
-        <h2 className="text-xl font-semibold text-gray-800 mb-4 flex items-center gap-2">
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
+        <h2 className="text-xl font-semibold text-gray-800 dark:text-white mb-4 flex items-center gap-2">
           <User className="w-5 h-5 text-green-500" />
           Profile Information
         </h2>
@@ -204,31 +204,31 @@ export default function AdminProfile() {
         {isEditing ? (
           <form onSubmit={handleUpdateProfile} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Full Name</label>
               <input
                 type="text"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:text-white"
                 required
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Email</label>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Email</label>
               <input
                 type="email"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:text-white"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Username</label>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Username</label>
               <input
                 type="text"
                 value={formData.username}
                 onChange={(e) => setFormData({ ...formData, username: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:text-white"
                 required
               />
               <p className="text-xs text-orange-500 mt-1">
@@ -254,7 +254,7 @@ export default function AdminProfile() {
                     username: user.username
                   });
                 }}
-                className="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition-colors"
+                className="px-4 py-2 bg-gray-300 dark:bg-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-400 dark:hover:bg-gray-500 transition-colors"
               >
                 Cancel
               </button>
@@ -262,24 +262,24 @@ export default function AdminProfile() {
           </form>
         ) : (
           <div className="space-y-3">
-            <div className="flex items-center gap-3 py-2 border-b">
+            <div className="flex items-center gap-3 py-2 border-b dark:border-gray-700">
               <User className="w-5 h-5 text-gray-400" />
-              <span className="text-sm text-gray-600 w-24">Full Name:</span>
-              <span className="text-sm font-medium text-gray-800">{user.name}</span>
+              <span className="text-sm text-gray-600 dark:text-gray-400 w-24">Full Name:</span>
+              <span className="text-sm font-medium text-gray-800 dark:text-white">{user.name}</span>
             </div>
-            <div className="flex items-center gap-3 py-2 border-b">
+            <div className="flex items-center gap-3 py-2 border-b dark:border-gray-700">
               <Mail className="w-5 h-5 text-gray-400" />
-              <span className="text-sm text-gray-600 w-24">Email:</span>
-              <span className="text-sm font-medium text-gray-800">{user.email || 'Not provided'}</span>
+              <span className="text-sm text-gray-600 dark:text-gray-400 w-24">Email:</span>
+              <span className="text-sm font-medium text-gray-800 dark:text-white">{user.email || 'Not provided'}</span>
             </div>
-            <div className="flex items-center gap-3 py-2 border-b">
+            <div className="flex items-center gap-3 py-2 border-b dark:border-gray-700">
               <Shield className="w-5 h-5 text-gray-400" />
-              <span className="text-sm text-gray-600 w-24">Username:</span>
-              <span className="text-sm font-medium text-gray-800">{user.username}</span>
+              <span className="text-sm text-gray-600 dark:text-gray-400 w-24">Username:</span>
+              <span className="text-sm font-medium text-gray-800 dark:text-white">{user.username}</span>
             </div>
-            <div className="flex items-center gap-3 py-2 border-b">
+            <div className="flex items-center gap-3 py-2 border-b dark:border-gray-700">
               <Shield className="w-5 h-5 text-gray-400" />
-              <span className="text-sm text-gray-600 w-24">Role:</span>
+              <span className="text-sm text-gray-600 dark:text-gray-400 w-24">Role:</span>
               <span className="text-sm font-medium text-green-600 capitalize">{user.role}</span>
             </div>
           </div>
@@ -287,9 +287,9 @@ export default function AdminProfile() {
       </div>
 
       {/* Change Password Section */}
-      <div className="bg-white rounded-lg shadow-md p-6">
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
         <div className="flex justify-between items-center mb-4">
-          <h2 className="text-xl font-semibold text-gray-800 flex items-center gap-2">
+          <h2 className="text-xl font-semibold text-gray-800 dark:text-white flex items-center gap-2">
             <Lock className="w-5 h-5 text-green-500" />
             Change Password
           </h2>
@@ -304,33 +304,33 @@ export default function AdminProfile() {
         {showPasswordForm && (
           <form onSubmit={handleChangePassword} className="space-y-4 mt-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Current Password</label>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Current Password</label>
               <input
                 type="password"
                 value={passwordData.currentPassword}
                 onChange={(e) => setPasswordData({ ...passwordData, currentPassword: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:text-white"
                 required
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">New Password</label>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">New Password</label>
               <input
                 type="password"
                 value={passwordData.newPassword}
                 onChange={(e) => setPasswordData({ ...passwordData, newPassword: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:text-white"
                 required
               />
-              <p className="text-xs text-gray-500 mt-1">Minimum 6 characters</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Minimum 6 characters</p>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Confirm New Password</label>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Confirm New Password</label>
               <input
                 type="password"
                 value={passwordData.confirmPassword}
                 onChange={(e) => setPasswordData({ ...passwordData, confirmPassword: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:text-white"
                 required
               />
             </div>
